@@ -77,6 +77,11 @@
             <artifactId>gateway-boot</artifactId>
         </dependency>
 
+
+        <dependency>
+            <groupId>com.fastbee</groupId>
+            <artifactId>xingxingmini</artifactId>
+        </dependency>
     </dependencies>
 
     <build>

@@ -116,7 +116,7 @@ public class SecurityConfig
                 // 静态资源，可匿名访问
                 requests.antMatchers("/login", "/register", "/captchaImage","/iot/tool/register","/iot/tool/ntp","/iot/tool/download",
                             "/iot/tool/mqtt/auth","/iot/tool/mqtt/authv5","/iot/tool/mqtt/webhook","/iot/tool/mqtt/webhookv5","/auth/**/**",
-                            "/wechat/mobileLogin", "/wechat/miniLogin", "/wechat/wxBind/callback").permitAll()
+                            "/wechat/mobileLogin", "/wechat/miniLogin", "/wechat/wxBind/callback","/mini/**").permitAll()
                     .antMatchers("/zlmhook/**").permitAll()
                     .antMatchers("/goview/sys/login","/goview/project/getData").permitAll()
                     // 静态资源，可匿名访问

@@ -96,4 +96,18 @@ public class RedisKeyBuilder {
         return FastBeeConstant.REDIS.DEVICE_MSG + serialNumber;
     }
 
+    /**
+     * 延时关闭队列Key
+     */
+    public static String buildDeviceDelayCloseKey(){
+        return FastBeeConstant.REDIS.DEVICE_DELAY_CLOSE_KEY;
+    }
+
+    /**
+     * 设备延时秒数配置Key
+     */
+    public static String buildDeviceDelaySecondsKey(String serialNumber){
+        return FastBeeConstant.REDIS.DEVICE_DELAY_SECONDS_KEY + serialNumber;
+    }
+
 }

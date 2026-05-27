@@ -5,13 +5,13 @@ fastbee:
   copyrightYear: 2024       # 版权年份
   demoEnabled: true         # 实例演示开关
   # 文件路径，以uploadPath结尾 示例（ Windows配置 D:/uploadPath，Linux配置 /uploadPath）
-  profile: D:/uploadPath
+  profile: E:/fastbee/uploadPath
   addressEnabled: true      # 获取ip地址开关
   captchaType: math         # 验证码类型 math 数组计算 char 字符验证
 
 # 开发环境配置
 server:
-  port: 8080                # 服务器的HTTP端口，默认为8080
+  port: 8054                # 服务器的HTTP端口，默认为8080
   servlet:
     context-path: /         # 应用的访问路径
   tomcat:
@@ -24,9 +24,9 @@ server:
   broker:
     broker-node: node1
     port: 1883
-    websocket-port: 8083
+    websocket-port: 8053
     websocket-path: /mqtt
-    keep-alive: 70           # 默认的全部客户端心跳上传时间
+    keep-alive: 50           # 默认的全部客户端心跳上传时间
 
 # Spring配置
 spring:

@@ -221,6 +221,10 @@ public interface FastBeeConstant {
          /**modbus缓存指令*/
          String POLL_MODBUS_KEY = "poll:modbus";
 
+        /** 设备延时关闭队列 */
+        String DEVICE_DELAY_CLOSE_KEY = "iot:device:delay_close";
+        /** 设备延时秒数配置 */
+        String DEVICE_DELAY_SECONDS_KEY = "iot:device:delay_seconds:";
 
     }
 

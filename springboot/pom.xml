@@ -482,6 +482,12 @@
                 <version>${easyexcel.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.fastbee</groupId>
+                <artifactId>xingxingmini</artifactId>
+                <version>${fastbee.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -495,6 +501,7 @@
         <module>fastbee-protocol</module>
         <module>fastbee-open-api</module>
         <module>fastbee-service</module>
+        <module>xingxingmini</module>
     </modules>
     <packaging>pom</packaging>
 

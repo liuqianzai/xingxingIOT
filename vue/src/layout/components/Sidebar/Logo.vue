@@ -35,7 +35,7 @@ export default {
   },
   data() {
     return {
-      title: 'FastBee',
+      title: '猩猩智联',
       logo: logoImg
     }
   }

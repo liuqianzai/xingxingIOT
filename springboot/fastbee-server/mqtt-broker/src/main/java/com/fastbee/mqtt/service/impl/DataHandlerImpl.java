@@ -11,6 +11,7 @@ import com.fastbee.iot.domain.EventLog;
 import com.fastbee.common.core.thingsModel.ThingsModelSimpleItem;
 import com.fastbee.common.core.thingsModel.ThingsModelValuesInput;
 import com.fastbee.iot.service.IDeviceService;
+import com.fastbee.iot.service.IDeviceDelayControlService;
 import com.fastbee.iot.service.IEventLogService;
 import com.fastbee.iot.tsdb.service.ILogService;
 import com.fastbee.mq.model.ReportDataBo;
@@ -48,6 +49,8 @@ public class DataHandlerImpl implements IDataHandler {
     private TopicsUtils topicsUtils;
     @Resource
     private ILogService logService;
+    @Resource
+    private IDeviceDelayControlService delayControlService;
 
     /**
      * 上报属性或功能处理
@@ -61,6 +64,10 @@ public class DataHandlerImpl implements IDataHandler {
             if (CollectionUtils.isEmpty(bo.getDataList()) || bo.getDataList().size() == 0) {
                 thingsModelSimpleItems = JSON.parseArray(bo.getMessage(), ThingsModelSimpleItem.class);
             }
+
+            // 处理延时控制逻辑
+            handleDelayControl(bo.getSerialNumber(), thingsModelSimpleItems);
+
             ThingsModelValuesInput input = new ThingsModelValuesInput();
             input.setProductId(bo.getProductId());
             input.setDeviceNumber(bo.getSerialNumber().toUpperCase());
@@ -76,6 +83,42 @@ public class DataHandlerImpl implements IDataHandler {
 
         } catch (Exception e) {
             log.error("接收属性数据，解析数据时异常 message={},e={}", e.getMessage(),e);
+        }
+    }
+
+    /**
+     * 处理延时控制逻辑
+     * 当收到 status=1 时，创建延时任务
+     * 当收到 status=0 时，取消延时任务
+     *
+     * @param serialNumber 设备编号
+     * @param items 物模型数据列表
+     */
+    private void handleDelayControl(String serialNumber, List<ThingsModelSimpleItem> items) {
+        if (items == null || items.isEmpty()) {
+            return;
+        }
+
+        for (ThingsModelSimpleItem item : items) {
+            if ("status".equals(item.getId())) {
+                String value = item.getValue();
+
+                if ("1".equals(value)) {
+                    // 设备开启 (n1 → value=1)
+                    int delaySeconds = delayControlService.getDeviceDelaySeconds(serialNumber);
+                    if (delaySeconds > 0) {
+                        delayControlService.startDelayTask(serialNumber, delaySeconds);
+                        log.info("设备 [{}] 开启，创建延时关闭任务，延时 {} 秒", serialNumber, delaySeconds);
+                    } else {
+                        log.debug("设备 [{}] 未配置延时秒数，跳过延时任务创建", serialNumber);
+                    }
+                } else if ("0".equals(value)) {
+                    // 设备关闭 (f1 → value=0)
+                    delayControlService.cancelDelayTask(serialNumber);
+                    log.info("设备 [{}] 关闭，取消延时关闭任务", serialNumber);
+                }
+                break;
+            }
         }
     }
 

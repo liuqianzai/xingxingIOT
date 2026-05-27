@@ -66,26 +66,12 @@
                 <span v-else>登 录 中...</span>
               </el-button>
             </div>
-            <el-row>
-              <div>
-               <el-link href="https://fastbee.cn/" :underline="false" target="_blank" style="float: left">返回官网</el-link>
-               <el-link href="https://fastbee.cn/doc" :underline="false" target="_blank" style="float: left; margin-left: 20px">查看文档</el-link>
-                <router-link v-if="!bindAccount" :to="{ path: '/register', query: this.$route.query }"
-                  style="float: left;margin-left:20px;">注册账号</router-link>
-              </div>
-            </el-row>
           </el-form-item>
         </el-form>
       </el-col>
     </el-row>
     <!--  底部  -->
-    <div class="el-login-footer">
-      <span>
-        Copyright © 2021-2025
-        <a target="_blank" href="http://fastbee.cn">FastBee</a>
-        All Rights Reserved.
-      </span>
-    </div>
+
   </div>
 </template>
 

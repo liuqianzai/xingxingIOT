@@ -16,7 +16,7 @@
 2	GET	http://localhost:8080/iot/device/delay/config?serialNumber=483fda502869	查询配置
 3	GET	http://localhost:8080/iot/device/delay/status?serialNumber=483fda502869	查询状态
 4	POST	http://localhost:8080/iot/device/delay/cancel?serialNumber=483fda502869	取消任务
-定时任务测试流程
+定时任务测试流程11111
 步骤	操作	说明
 1	调用 API 配置延时 10 秒	POST /iot/device/delay/config?serialNumber=483fda502869&delaySeconds=10
 2	MQTTX 订阅 /92/483fda502869/function/get	准备接收下发指令
